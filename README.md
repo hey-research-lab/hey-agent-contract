@@ -24,10 +24,12 @@ agent catalogue.
 
 ## Why Robinhood Chain only
 
-HEY researches projects on Robinhood Chain (chain id `4663`, CAIP-2 `eip155:4663`) and nothing
-else. `parseAgentResponse` refuses an answer that names any other chain, and
-`validateAgentRequest` refuses a request for one, with the code **`unsupported_chain`** — the code
-HEY's API itself uses.
+HEY's agent answers are about projects on Robinhood Chain (chain id `4663`, CAIP-2 `eip155:4663`)
+and no other chain. HEY also publishes Base builders (chain `8453`) on its site and, when a caller
+asks for that chain, on a few of its API reads, but never through this contract: production's agent
+routes refuse a request for Base. `parseAgentResponse` refuses an answer that names any other chain,
+and `validateAgentRequest` refuses a request for one, with the code **`unsupported_chain`** — the
+code HEY's API itself uses.
 
 ## Install
 
