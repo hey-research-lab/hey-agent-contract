@@ -25,9 +25,10 @@ agent catalogue.
 ## Why Robinhood Chain only
 
 HEY's agent answers are about projects on Robinhood Chain (chain id `4663`, CAIP-2 `eip155:4663`)
-and no other chain. HEY also publishes Base builders (chain `8453`) on its site and, when a caller
-asks for that chain, on a few of its API reads, but never through this contract: production's agent
-routes refuse a request for Base. `parseAgentResponse` refuses an answer that names any other chain,
+and no other chain. HEY also publishes builders on Base (chain `8453`), Ethereum (`1`), BNB Smart Chain
+(`56`) and Elysium (`99901`) on its site, and serves Base and Ethereum on a few of its API reads when a
+caller asks for that chain, but never through this contract: production's agent routes refuse a request
+for any chain but Robinhood Chain. `parseAgentResponse` refuses an answer that names any other chain,
 and `validateAgentRequest` refuses a request for one, with the code **`unsupported_chain`** — the
 code HEY's API itself uses.
 
